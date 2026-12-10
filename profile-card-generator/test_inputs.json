@@ -1,0 +1,22 @@
+[
+  {"label": "valid: full profile", "body": {"name": "Ada Lovelace", "bio": "First programmer.", "image_url": "https://example.com/ada.png"}, "expect": 201},
+  {"label": "valid: no bio", "body": {"name": "Alan", "image_url": "https://example.com/a.png"}, "expect": 201},
+  {"label": "valid: bio null", "body": {"name": "Grace", "bio": null, "image_url": "https://example.com/g.png"}, "expect": 201},
+  {"label": "valid: name exactly 60", "body": {"name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "bio": "", "image_url": "https://example.com/x.png"}, "expect": 201},
+  {"label": "valid: html in bio kept as text", "body": {"name": "Tester", "bio": "<b>hi</b>", "image_url": "https://example.com/t.png"}, "expect": 201, "expect_bio": "<b>hi</b>"},
+  {"label": "valid: trims spaces", "body": {"name": "  Linus  ", "bio": "  hello  ", "image_url": "  https://example.com/l.png  "}, "expect": 201, "expect_name": "Linus"},
+  {"label": "invalid: missing name", "body": {"bio": "x", "image_url": "https://example.com/x.png"}, "expect": 400, "expect_error": "name"},
+  {"label": "invalid: blank name", "body": {"name": "   ", "image_url": "https://example.com/x.png"}, "expect": 400, "expect_error": "name"},
+  {"label": "invalid: name 61", "body": {"name": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA", "image_url": "https://example.com/x.png"}, "expect": 400, "expect_error": "name"},
+  {"label": "invalid: name is a number", "body": {"name": 42, "image_url": "https://example.com/x.png"}, "expect": 400, "expect_error": "name"},
+  {"label": "invalid: bio 281", "body": {"name": "Bob", "bio": "BIO_281", "image_url": "https://example.com/x.png"}, "expect": 400, "expect_error": "bio"},
+  {"label": "invalid: bio is a list", "body": {"name": "Bob", "bio": ["a"], "image_url": "https://example.com/x.png"}, "expect": 400, "expect_error": "bio"},
+  {"label": "invalid: http url", "body": {"name": "Bob", "image_url": "http://example.com/x.png"}, "expect": 400, "expect_error": "image_url"},
+  {"label": "invalid: javascript url", "body": {"name": "Bob", "image_url": "javascript:alert(1)"}, "expect": 400, "expect_error": "image_url"},
+  {"label": "invalid: data url", "body": {"name": "Bob", "image_url": "data:image/png;base64,AAAA"}, "expect": 400, "expect_error": "image_url"},
+  {"label": "invalid: no host", "body": {"name": "Bob", "image_url": "https://"}, "expect": 400, "expect_error": "image_url"},
+  {"label": "invalid: space in url", "body": {"name": "Bob", "image_url": "https://exa mple.com/x.png"}, "expect": 400, "expect_error": "image_url"},
+  {"label": "invalid: missing url", "body": {"name": "Bob"}, "expect": 400, "expect_error": "image_url"},
+  {"label": "invalid: body is a list", "body": ["name"], "expect": 400, "expect_error": "body"},
+  {"label": "invalid: not json", "raw": "name=Bob", "expect": 400, "expect_error": "body"}
+]

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile Card Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="layout">
+    <header class="page-head">
+      <p class="eyebrow">Task 2</p>
+      <h1>Profile Card Generator</h1>
+      <p class="lede">Fill in the form and create a card. Whatever you type is shown exactly as typed.</p>
+    </header>
+
+    <section class="panel">
+      <form id="profile-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" maxlength="{{ name_max }}" autocomplete="name"
+                 placeholder="Ada Lovelace" required>
+          <div class="meta">
+            <span class="error" id="name-error" role="alert"></span>
+            <span class="counter" id="name-counter">0 / {{ name_max }}</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bio">Bio</label>
+          <textarea id="bio" name="bio" rows="4" placeholder="A sentence or two about you"></textarea>
+          <div class="meta">
+            <span class="error" id="bio-error" role="alert"></span>
+            <span class="counter" id="bio-counter">0 / {{ bio_max }}</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="image_url">Avatar image URL</label>
+          <input id="image_url" name="image_url" type="url" placeholder="https://example.com/avatar.png" required>
+          <div class="meta">
+            <span class="error" id="image_url-error" role="alert"></span>
+          </div>
+        </div>
+
+        <p class="error form-error" id="body-error" role="alert"></p>
+
+        <button type="submit" id="submit-btn">Create card</button>
+      </form>
+    </section>
+
+    <section class="panel card-area" aria-live="polite">
+      <h2 class="section-title">Your card</h2>
+      <div id="card-slot">
+        <p class="placeholder">Your card will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.LIMITS = { name: {{ name_max }}, bio: {{ bio_max }} };
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
